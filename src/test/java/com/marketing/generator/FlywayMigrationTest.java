@@ -11,7 +11,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -52,11 +51,10 @@ class FlywayMigrationTest {
                     .load();
 
             int executed = flyway.migrate().migrationsExecuted;
-            assertTrue(executed > 0, "应执行至少一个迁移脚本");
+            assertTrue(executed >= 80, "应从零执行全部迁移脚本");
 
             MigrationInfo current = flyway.info().current();
             assertNotNull(current, "迁移完成后应存在当前版本");
-            assertEquals("80", current.getVersion().getVersion(), "基线最新迁移版本应为 V80");
 
             try (Connection conn = DriverManager.getConnection(url, username, password)) {
                 assertTrue(columnExists(conn, "publish_flow", "audit_status"));
