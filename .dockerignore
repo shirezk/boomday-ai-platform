@@ -1,0 +1,11 @@
+target
+admin-frontend
+user-frontend
+.trae
+docs
+*.md
+.git
+.gitignore
+.idea
+.vscode
+*.log

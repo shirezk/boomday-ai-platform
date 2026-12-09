@@ -1,0 +1,8 @@
+{
+  "name": "MarketGen AI 综合平台",
+  "short_name": "MarketGen",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfcf8",
+  "theme_color": "#d4a857"
+}

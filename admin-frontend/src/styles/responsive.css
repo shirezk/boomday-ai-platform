@@ -1,0 +1,16 @@
+/* 管理后台移动端 H5 适配 */
+@media (max-width: 768px) {
+  .el-table {
+    font-size: 13px;
+  }
+  .el-dialog {
+    width: 92% !important;
+    margin: 4vh auto !important;
+  }
+  .el-form-item__label {
+    font-size: 13px;
+  }
+  .el-card {
+    padding: 12px !important;
+  }
+}

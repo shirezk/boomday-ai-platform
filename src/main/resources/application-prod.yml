@@ -1,0 +1,36 @@
+# 生产环境加固配置：通过 SPRING_PROFILES_ACTIVE=prod 启用
+# 目标：生产不暴露 Swagger/指标明细，敏感配置缺失时启动失败而不是使用默认值。
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+spring:
+  datasource:
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  crypto:
+    aes-key: ${AES_KEY}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+  file:
+    signing-secret: ${FILE_SIGNING_SECRET}
+
+logging:
+  level:
+    root: info

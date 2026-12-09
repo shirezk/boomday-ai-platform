@@ -1,0 +1,95 @@
+/**
+ * 全局响应式适配样式
+ * 统一移动端断点：768px（≤768px 切换移动端布局）
+ *
+ * 本文件仅包含跨页面通用的响应式规则。UserLayout 的移动端汉堡菜单与
+ * 抽屉导航样式见 UserLayout.vue。业务页面（Generate.vue / Home.vue 等）
+ * 的窄屏降级由各页面自行处理。
+ *
+ * 约束：不修改 >768px 桌面端现有布局。
+ */
+
+/* ============================================================
+ * 1024px 及以下：平板横屏
+ * ========================================================== */
+@media (max-width: 1024px) {
+  /* 表格在小屏可横向滚动，避免列被挤压 */
+  .el-table {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-table .el-table__inner-wrapper {
+    min-width: 640px;
+  }
+}
+
+/* ============================================================
+ * 768px 及以下：平板竖屏 / 大屏手机
+ * ========================================================== */
+@media (max-width: 768px) {
+  /* 表格在小屏强制横向滚动 */
+  .el-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* 统一窄屏页面内边距，覆盖各页面桌面端 100px 左右留白，避免手机端横向溢出 */
+  [class$='-page'],
+  .content-metrics,
+  .content-calendar {
+    padding: 20px 16px 60px !important;
+  }
+
+  /* 少数页面把留白写在内部容器上，单独覆盖 */
+  .config-page .page-inner {
+    padding: 20px 16px 60px !important;
+  }
+}
+
+/* ============================================================
+ * P2 信息架构聚合页：窄屏内边距、tabs 横向滚动与单列网格
+ * ========================================================== */
+@media (max-width: 768px) {
+  /* 聚合页容器：统一窄屏留白 */
+  .hub-page {
+    padding: 20px 16px 60px !important;
+  }
+
+  .hub-page .el-tabs__header {
+    margin-bottom: 12px;
+  }
+
+  .hub-page .el-tabs__content {
+    padding: 0;
+  }
+
+  /* 标签较多时横向滚动，避免换行挤压 */
+  .hub-page .el-tabs__nav-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hub-page .el-tabs__nav {
+    flex-wrap: nowrap;
+  }
+
+  /* 发布中心、资产中心、工作流页统一窄屏左右留白 */
+  .publish-center,
+  .asset-center,
+  .asset-center-page,
+  .workflow-page {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* 卡片网格在窄屏固定单列 */
+  .publish-center [class$='-grid'],
+  .asset-center [class$='-grid'],
+  .asset-center-page [class$='-grid'],
+  .workflow-page [class$='-grid'] {
+    grid-template-columns: 1fr !important;
+  }
+}

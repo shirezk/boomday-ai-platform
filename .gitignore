@@ -1,0 +1,51 @@
+# .gitignore
+
+# Build output
+target/
+dist/
+build/
+*.class
+*.jar
+*.war
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Secrets and certificates — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+application-local.yml
+application-secret.yml
+
+# Runtime data
+uploads/
+.local-uploads/
+.uploads/
+mysql-data/
+*.db
+*.sqlite
+
+# Logs and archives
+*.log
+logs/
+*.tar
+*.tar.gz
+*.zip
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# AI assistant workspace
+.trae/
+.trae-html-share-packages/
