@@ -71,7 +71,7 @@ class ControllerBoundaryTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value(400))
                 .andExpect(jsonPath("$.message").value(
-                        org.hamcrest.Matchers.containsString("用户名不能为空")));
+                        org.hamcrest.Matchers.containsString("用户名或邮箱不能为空")));
     }
 
     @Test
