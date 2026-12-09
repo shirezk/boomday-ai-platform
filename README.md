@@ -119,7 +119,7 @@ Generation tasks are billed through a points ledger. When a task fails or is can
 Requirements: Docker 24+ and Docker Compose v2. For local development without Docker: JDK 17, Maven 3.9+, Node 20+, MySQL 8, Redis 7, Qdrant.
 
 ```bash
-git clone https://github.com/<your-account>/boomday-ai-platform.git
+git clone https://github.com/shirezk/boomday-ai-platform.git
 cd boomday-ai-platform
 cp .env.example .env
 # edit .env: DB_PASSWORD, JWT_SECRET, AES_KEY, FILE_SIGNING_SECRET ...
